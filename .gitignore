@@ -1,0 +1,17 @@
+# Build & IDE artifacts
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Godot cache
+GodotObservatory/.godot/
+GodotObservatory/.mono/
+
+# Transient kernel runtime artifacts
+KernelStorage/ipc_mailboxes/*
+KernelStorage/locks/*
+KernelStorage/process_dumps/*
+KernelStorage/scheduler_logs/*
+!KernelStorage/README.txt

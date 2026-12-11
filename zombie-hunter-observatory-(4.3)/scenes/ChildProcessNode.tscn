@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/Visuals/ProcessNodeVisual.cs" id="1_script"]
+[ext_resource type="Shader" path="res://assets/shaders/PulseCore.gdshader" id="2_shader"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_child"]
+radius = 0.44
+height = 0.88
+radial_segments = 24
+rings = 12
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_child"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/base_color = Color(0.0235294, 0.713726, 0.831373, 1)
+shader_parameter/glow_color = Color(0.0235294, 0.713726, 0.831373, 1)
+shader_parameter/pulse_speed = 2.5
+shader_parameter/pulse_intensity = 1.35
+shader_parameter/fresnel_power = 2.4
+shader_parameter/dim_factor = 1.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_halo"]
+inner_radius = 0.64
+outer_radius = 0.71
+rings = 36
+ring_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_select"]
+inner_radius = 0.78
+outer_radius = 0.84
+rings = 36
+ring_segments = 12
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_click"]
+radius = 0.85
+
+[node name="ChildProcessNode" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="CoreMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_child")
+surface_material_override/0 = SubResource("ShaderMaterial_child")
+
+[node name="HaloRing" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("TorusMesh_halo")
+
+[node name="SelectionRing" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("TorusMesh_select")
+
+[node name="ClickBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickBody"]
+shape = SubResource("SphereShape3D_click")
+
+[node name="InfoLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+billboard = 1
+no_depth_test = true
+text = "PID: 0 | NORMAL
+0.0s | RUNNING"
+font_size = 26
+outline_size = 7
+outline_modulate = Color(0.0352941, 0.0431373, 0.0627451, 1)

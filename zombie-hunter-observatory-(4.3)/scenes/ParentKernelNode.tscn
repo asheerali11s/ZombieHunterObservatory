@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/PulseCore.gdshader" id="1_shader"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_core"]
+radius = 0.72
+height = 1.44
+radial_segments = 32
+rings = 16
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_core"]
+render_priority = 0
+shader = ExtResource("1_shader")
+shader_parameter/base_color = Color(0.117647, 0.160784, 0.231373, 1)
+shader_parameter/glow_color = Color(0.882353, 0.113725, 0.282353, 1)
+shader_parameter/pulse_speed = 1.8
+shader_parameter/pulse_intensity = 1.1
+shader_parameter/fresnel_power = 2.2
+shader_parameter/dim_factor = 1.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_ring"]
+inner_radius = 1.05
+outer_radius = 1.16
+rings = 48
+ring_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+albedo_color = Color(0.882353, 0.113725, 0.282353, 1)
+emission_enabled = true
+emission = Color(0.882353, 0.113725, 0.282353, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="TorusMesh" id="TorusMesh_outer"]
+inner_radius = 1.38
+outer_radius = 1.43
+rings = 48
+ring_segments = 12
+
+[node name="ParentKernelNode" type="Node3D"]
+
+[node name="CoreSphere" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_core")
+surface_material_override/0 = SubResource("ShaderMaterial_core")
+
+[node name="CrimsonRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0)
+mesh = SubResource("TorusMesh_ring")
+surface_material_override/0 = SubResource("StandardMaterial3D_ring")
+
+[node name="OuterRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_outer")
+surface_material_override/0 = SubResource("StandardMaterial3D_ring")
+
+[node name="KernelBadge" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+billboard = 1
+no_depth_test = true
+text = "KERNEL PARENT | PID: 0
+Active Children: 0"
+font_size = 34
+outline_size = 8
+outline_modulate = Color(0.0352941, 0.0431373, 0.0627451, 1)

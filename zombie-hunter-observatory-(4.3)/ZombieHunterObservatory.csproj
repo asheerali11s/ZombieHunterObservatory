@@ -1,0 +1,15 @@
+<Project Sdk="Godot.NET.Sdk/4.3.0">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>ZombieHunterObservatory</RootNamespace>
+    <AssemblyName>ZombieHunterObservatory</AssemblyName>
+  </PropertyGroup>
+
+  <Target Name="BuildChildWorker" AfterTargets="Build">
+    <Message Text="Building ChildWorker binary into $(ProjectDir)bin/ChildWorker/..." Importance="high" />
+    <Exec Command="dotnet build &quot;$(ProjectDir)../ChildWorker/ChildWorker.csproj&quot; -c $(Configuration) -o &quot;$(ProjectDir)bin/ChildWorker/&quot;" />
+  </Target>
+</Project>
